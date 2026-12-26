@@ -1,27 +1,36 @@
+# Custom Bar & Line Chart for Qlik Sense
 
-### Custom Bar Chart
+A configurable Qlik Sense chart extension powered by Apache ECharts.
 
-A custom bar/line chart created based in [echarts library](https://echarts.apache.org/en/index.html "echarts library").
+## Project goal
 
-See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CHANGELOG.MD "Changed Log"), updated in 2025-09-06.
+Allow developers and dashboard designers to create combined bar and line charts with flexible series stacking, formatting and presentation options beyond the native chart configuration.
 
-- Expression Options
-- Data Label Settings
-- Axis Label Settings
-- Legend
-- On Focus
-- Bar Options
-- yAxis
-- Grid Settings
-- Tooltip Settings
-- Object Style
-- Others Settings
-- Samples
+## Technology stack
 
+- JavaScript, Qlik Sense Extension API and property panel.
+- Apache ECharts, bundled in the extension.
+- Qlik hypercube dimensions, measures and expressions.
+
+## Technical approach
+
+- Transform Qlik hypercube data into ECharts category and series configurations.
+- Build bar and line series dynamically, supporting multiple measures, custom stacking groups and dual y-axes.
+- Map property-panel settings into chart options for labels, axes, legend, tooltips, grids, colors and object styling.
+- Support expression-driven measure formatting and custom tooltip formatter options; only use trusted JavaScript expressions.
+
+## Installation and usage
+
+Package the extension files with the QEXT file at the ZIP root and import via the supported Qlik Sense extension workflow. Add the extension to a sheet, configure dimensions and measures, then set each measure's chart type, stack and axis.
+
+- [Sample Qlik Sense application](<Custom Bar Chart Samples.qvf>)
+- [Changelog](CHANGELOG.MD)
+- [ECharts option reference](https://echarts.apache.org/en/option.html)
+
+## Configuration reference
 
 ### Expression Options
 
-------------
 
 - stack: Stack the measures on your on way! if two or more measures have the same stack property they are satcked;
 
@@ -50,7 +59,6 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 ### Data Label Settings
 
-------------
 
 - visibility: Show/Hide
 
@@ -75,7 +83,6 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 ### Axis Label Settings
 
-------------
 
 - visibility: Show/Hide
 
@@ -96,7 +103,6 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 ### Legend Settings
 
-------------
 
 - visibility: Show/Hide.
 
@@ -121,7 +127,6 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 ### On Focus
 
-------------
 
 - Focus: On/Off focus based in [emphasis](https://echarts.apache.org/en/option.html#series-bar.emphasis) echarts funcionality
 
@@ -133,7 +138,6 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 ### Bar Options
 
-------------
 
 - Bar Gap: gap between the bars in %, you can use '30%' or 0.3 values. Use '-100%' to overlap the bars.
 
@@ -143,9 +147,8 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 - Max\Min Bar Width: Define max and min values for bar width. 
 
-### yAxis
+### Y-axis settings
 
-------------
 
 - visibility: Show/Hide the axis.
 
@@ -163,7 +166,7 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 ### Grid Options
 
-------------
+
 - Switch Axis: Switch X and Y axis making the graph horizontal.
 
 - Contain Label: Change the grid size based on label. ( see more [here](https://echarts.apache.org/en/option.html#grid.containLabel) )
@@ -176,7 +179,6 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 ### Tooltip Settings
 
-------------
 
 - Show: On/Off Tooltip
 
@@ -190,7 +192,6 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 
 ### Object Style
 
-------------
 
 - Use Object Style: Enable/Disable object style settings (On/Off). Default: Off.
 
@@ -205,17 +206,16 @@ See the changes [here](https://github.com/WedersonCD/customBarChart/blob/main/CH
 - Border Style: Border style (e.g., solid, dashed, dotted). Default: solid.
 
 
-### Others Settings
+### Other settings
 
-------------
 
 - Show Zero Values: Hide 0 values.
 
 - Number Visible Items: Number of visible items in X axis.
 
-### Samples
+## Samples
 
-------------
+
 ![](https://i.imgur.com/X32MBv4.png)
 ![](https://i.imgur.com/FNvoj4D.png)
 ![](https://i.imgur.com/iLLN8VO.png)
